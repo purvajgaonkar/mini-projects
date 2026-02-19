@@ -1,0 +1,279 @@
+/* style.css */
+
+:root {
+    --rich-black: #000814ff;
+    --oxford-blue: #001d3dff;
+    --yale-blue: #003566ff;
+    --mikado-yellow: #ffc300ff;
+    --gold: #ffd60aff;
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--rich-black);
+    color: var(--gold);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--oxford-blue);
+    border-bottom: 2px solid var(--yale-blue);
+}
+
+header h1 {
+    font-weight: 600;
+    color: var(--mikado-yellow);
+}
+
+.modes button {
+    font-family: var(--font-family);
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--yale-blue);
+    background-color: transparent;
+    color: var(--mikado-yellow);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.modes button.active, .modes button:hover {
+    background-color: var(--yale-blue);
+    color: var(--gold);
+}
+
+main {
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.controls-container {
+    width: 350px;
+    padding: 1.5rem;
+    background-color: var(--oxford-blue);
+    overflow-y: auto;
+    border-right: 2px solid var(--yale-blue);
+    flex-shrink: 0;
+}
+
+.control-group {
+    margin-bottom: 1.5rem;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    color: var(--mikado-yellow);
+}
+
+.control-group input, .control-group textarea, .control-group select {
+    width: 100%;
+    padding: 0.5rem;
+    background-color: var(--rich-black);
+    border: 1px solid var(--yale-blue);
+    border-radius: 4px;
+    color: var(--gold);
+    font-family: var(--font-family);
+}
+
+/* --- NEW Graph Builder Styles --- */
+.graph-builder {
+    padding: 0.75rem;
+    background-color: var(--rich-black);
+    border: 1px solid var(--yale-blue);
+    border-radius: 4px;
+}
+.builder-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.builder-inputs span {
+    color: var(--mikado-yellow);
+    font-weight: 600;
+}
+.builder-inputs input[type="text"] {
+    flex-grow: 1;
+}
+.builder-inputs input[type="number"] {
+    width: 70px;
+}
+.builder-btn {
+    width: 100%;
+    padding: 0.5rem;
+    font-family: var(--font-family);
+    font-size: 0.9rem;
+    border: 1px solid var(--yale-blue);
+    border-radius: 4px;
+    background-color: var(--yale-blue);
+    color: var(--gold);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.builder-btn:hover {
+    background-color: var(--mikado-yellow);
+    color: var(--rich-black);
+}
+#edge-list-container {
+    max-height: 150px;
+    overflow-y: auto;
+    background-color: var(--rich-black);
+    border: 1px solid var(--yale-blue);
+    border-radius: 4px;
+    padding: 0.5rem;
+}
+#edge-list {
+    list-style: none;
+    color: var(--gold);
+}
+#edge-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px;
+    border-radius: 2px;
+}
+#edge-list li:nth-child(odd) {
+    background-color: var(--oxford-blue);
+}
+#edge-list li .edge-text {
+    font-family: 'Courier New', Courier, monospace;
+}
+#edge-list li .delete-edge-btn {
+    background: none;
+    border: none;
+    color: var(--mikado-yellow);
+    cursor: pointer;
+    font-weight: bold;
+}
+.clear-btn {
+    margin-top: 10px;
+    background-color: transparent;
+    color: var(--mikado-yellow);
+}
+.clear-btn:hover {
+    background-color: var(--yale-blue);
+    color: var(--gold);
+    border-color: var(--yale-blue);
+}
+/* --- END Graph Builder Styles --- */
+
+
+/* Checkbox Styling */
+.checkbox-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background-color: var(--rich-black);
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid var(--yale-blue);
+}
+.checkbox-group div { display: flex; align-items: center; }
+.checkbox-group input[type="checkbox"] { width: auto; margin-right: 8px; accent-color: var(--mikado-yellow); }
+.checkbox-group label { margin-bottom: 0; color: var(--gold); cursor: pointer; }
+
+
+.run-btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--mikado-yellow);
+    color: var(--rich-black);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.run-btn:hover { 
+    background-color: var(--gold);
+}
+
+.visualizer-container { 
+    flex-grow: 1; 
+    padding: 1rem; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+}
+.view { 
+    width: 100%;
+    height: 100%; 
+}
+#simulation-view {
+     display: flex;
+      flex-direction: column;
+    }
+.graph-container {
+     flex-grow: 1;
+      width: 100%;
+       height: 100%;
+        min-height: 200px;
+    }
+
+.status-text { 
+    padding: 1rem;
+    text-align: center; 
+    font-size: 1.2rem; 
+    height: 60px; 
+    border-top: 1px solid var(--yale-blue); 
+}
+.status-text.small { 
+    font-size: 0.9rem; 
+    padding: 0.5rem; 
+    height: 40px; 
+}
+
+.comparison-grid { display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    grid-template-rows: 1fr 1fr; 
+    gap: 1rem; 
+    width: 100%; 
+    height: 100%; 
+}
+.comparison-card { 
+    border: 1px solid var(--yale-blue); 
+    border-radius: 8px;
+    display: flex; 
+    flex-direction: column; 
+    padding: 0.5rem; 
+}
+.comparison-card h3 { 
+    text-align: center; 
+    color: var(--mikado-yellow); 
+    margin-bottom: 0.5rem; 
+}
+
+/* D3 SVG Styles */
+.node circle { 
+    stroke: var(--gold); 
+    stroke-width: 2.5px; 
+}
+.node text { 
+    fill: var(--gold); 
+    font-family: var(--font-family); 
+    font-weight: 600; 
+    pointer-events: none; 
+    font-size: 14px; 
+}
+.link { 
+    fill: none; 
+    stroke: var(--yale-blue); 
+    stroke-opacity: 0.6; 
+    stroke-width: 2px; 
+}

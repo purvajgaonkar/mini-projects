@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributed Ride Booking System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+        <h1>🚗 Distributed Ride Booking Dashboard</h1>
+        <div id="userInfo"></div>
+    </div>
+    
+    <div id="controls" class="controls"></div>
+
+    <div id="statusContainer" class="grid"></div>
+    <div id="logPanel" class="log-panel">
+      <h2>Distributed System Event Log</h2>
+      <ul id="eventLogs"></ul>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

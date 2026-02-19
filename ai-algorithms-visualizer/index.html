@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Search Algorithm Virtual Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0d1117; color: #c9d1d9; }
+        .graph-container { width: 100%; height: 100%; min-height: 200px; }
+        .node circle { stroke: #58a6ff; stroke-width: 2.5px; transition: fill 0.4s ease, r 0.4s ease; }
+        .node text { fill: #c9d1d9; font-weight: 600; pointer-events: none; font-size: 14px; text-anchor: middle; }
+        .link { fill: none; stroke: #30363d; stroke-opacity: 0.8; stroke-width: 2px; }
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #161b22; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #30363d; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #58a6ff; }
+        .nav-link.active { color: #58a6ff; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .algo-btn.active { background-color: #58a6ff; color: #161b22; }
+        pre { background-color: #161b22; padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; color: #a5d6ff; }
+    </style>
+</head>
+<body class="bg-[#0d1117]">
+
+    <header class="bg-[#161b22]/80 backdrop-blur-sm sticky top-0 z-50 border-b border-[#30363d]">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-200">AI Virtual Lab</h1>
+            <div class="space-x-8 hidden md:flex">
+                <a href="#about" class="nav-link text-gray-400 hover:text-white transition-colors duration-200 font-semibold">About</a>
+                <a href="#algorithms" class="nav-link text-gray-400 hover:text-white transition-colors duration-200 font-semibold">Algorithms</a>
+                <a href="#simulation" class="nav-link text-gray-400 hover:text-white transition-colors duration-200 font-semibold">Simulation</a>
+                <a href="#comparison" class="nav-link text-gray-400 hover:text-white transition-colors duration-200 font-semibold">Comparison</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6">
+        <section id="about" class="text-center py-20 md:py-32 border-b border-[#30363d]">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-[#58a6ff] mb-4">AI Search Algorithm Visualizer</h1>
+            <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">An interactive educational tool designed to demystify artificial intelligence search algorithms. Build your own graph, choose an algorithm, and watch step-by-step as it finds the optimal path.</p>
+        </section>
+
+        <section id="algorithms" class="py-20 border-b border-[#30363d]">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-200">Meet the Algorithms</h2>
+                <p class="text-gray-400 mt-2">Select an algorithm from the menu to learn about its strategy.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-1">
+                    <div class="flex flex-col space-y-2 bg-[#161b22] p-4 rounded-lg border border-[#30363d]">
+                        <button data-tab="bfs" class="algo-btn w-full text-left p-3 rounded-md font-semibold text-gray-300 hover:bg-[#21262d] transition-colors duration-200">Breadth-First Search</button>
+                        <button data-tab="dfs" class="algo-btn w-full text-left p-3 rounded-md font-semibold text-gray-300 hover:bg-[#21262d] transition-colors duration-200">Depth-First Search</button>
+                        <button data-tab="iddfs" class="algo-btn w-full text-left p-3 rounded-md font-semibold text-gray-300 hover:bg-[#21262d] transition-colors duration-200">Iterative Deepening DFS</button>
+                        <button data-tab="astar" class="algo-btn w-full text-left p-3 rounded-md font-semibold text-gray-300 hover:bg-[#21262d] transition-colors duration-200">A* Search</button>
+                    </div>
+                </div>
+                <div class="md:col-span-3">
+                    <div id="tab-bfs" class="tab-content grid md:grid-cols-2 gap-8 items-center">
+                        <div><h3 class="text-2xl font-bold text-[#58a6ff] mb-4">Breadth-First Search (BFS)</h3><p class="text-gray-400 mb-4">BFS explores all neighbor nodes at the present depth before moving to the next level. It's like casting a net that expands evenly. It is optimal for unweighted graphs, as it always finds the shortest path.</p><div class="text-sm space-y-2"><p><strong>Time Complexity:</strong> O(V + E)</p><p><strong>Space Complexity:</strong> O(V)</p></div></div>
+                        <div><h4 class="font-semibold mb-2">Pseudocode:</h4><pre><code>function BFS(graph, start, goal):
+  queue = [(start, [start])]
+  visited = set()
+  while queue is not empty:
+    node, path = queue.pop_front()
+    if node == goal:
+      return path
+    if node not in visited:
+      visited.add(node)
+      for neighbor in graph[node]:
+        queue.push_back((neighbor, path + [neighbor]))
+  return failure</code></pre></div>
+                    </div>
+                    <div id="tab-dfs" class="tab-content grid md:grid-cols-2 gap-8 items-center">
+                         <div><h3 class="text-2xl font-bold text-[#58a6ff] mb-4">Depth-First Search (DFS)</h3><p class="text-gray-400 mb-4">DFS explores as far as possible along each branch before backtracking. It's a deep dive, making it very memory-efficient. It doesn't guarantee the shortest path but is excellent for maze-solving or checking connectivity.</p><div class="text-sm space-y-2"><p><strong>Time Complexity:</strong> O(V + E)</p><p><strong>Space Complexity:</strong> O(V)</p></div></div>
+                        <div><h4 class="font-semibold mb-2">Pseudocode:</h4><pre><code>function DFS(graph, start, goal):
+  stack = [(start, [start])]
+  visited = set()
+  while stack is not empty:
+    node, path = stack.pop()
+    if node == goal:
+      return path
+    if node not in visited:
+      visited.add(node)
+      for neighbor in reversed(graph[node]):
+        stack.push((neighbor, path + [neighbor]))
+  return failure</code></pre></div>
+                    </div>
+                    <div id="tab-iddfs" class="tab-content grid md:grid-cols-2 gap-8 items-center">
+                        <div><h3 class="text-2xl font-bold text-[#58a6ff] mb-4">Iterative Deepening DFS (IDDFS)</h3><p class="text-gray-400 mb-4">IDDFS combines the benefits of BFS and DFS. It performs a series of depth-limited DFS searches, increasing the depth limit each time. It's both optimal like BFS and memory-efficient like DFS.</p><div class="text-sm space-y-2"><p><strong>Time Complexity:</strong> O(V + E)</p><p><strong>Space Complexity:</strong> O(V)</p></div></div>
+                        <div><h4 class="font-semibold mb-2">Pseudocode:</h4><pre><code>function IDDFS(graph, start, goal):
+  for depth from 0 to infinity:
+    result = DLS(graph, start, goal, depth)
+    if result is not failure:
+      return result
+
+function DLS(node, goal, depth):
+  if depth == 0 and node == goal:
+    return node
+  if depth > 0:
+    for child in graph[node]:
+      result = DLS(child, goal, depth - 1)
+      if result is not failure:
+        return result
+  return failure</code></pre></div>
+                    </div>
+                    <div id="tab-astar" class="tab-content grid md:grid-cols-2 gap-8 items-center">
+                        <div><h3 class="text-2xl font-bold text-[#58a6ff] mb-4">A* Search</h3><p class="text-gray-400 mb-4">A* is an "intelligent" or informed search algorithm. It uses a heuristic function (an educated guess) to prioritize nodes that are likely to be on the best path to the goal, making it significantly faster for many problems.</p><div class="text-sm space-y-2"><p><strong>Time Complexity:</strong> O(E)</p><p><strong>Space Complexity:</strong> O(V)</p></div></div>
+                        <div><h4 class="font-semibold mb-2">Pseudocode:</h4><pre><code>function A*(start, goal):
+  open_set = {start}
+  g_score[start] = 0
+  f_score[start] = heuristic(start, goal)
+
+  while open_set is not empty:
+    current = node with lowest f_score
+    if current == goal: return path
+    
+    for neighbor in graph[current]:
+      tentative_g_score = g_score[current] + cost
+      if tentative_g_score < g_score[neighbor]:
+        g_score[neighbor] = tentative_g_score
+        f_score[neighbor] = g_score + heuristic
+        if neighbor not in open_set:
+          open_set.add(neighbor)
+  return failure</code></pre></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulation" class="py-20 border-b border-[#30363d]">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-200">Live Simulation</h2>
+                <p class="text-gray-400 mt-2">Build a graph in the sidebar, select an algorithm, and visualize its search process in real-time.</p>
+            </div>
+            <div class="flex flex-col md:flex-row h-[70vh] gap-6">
+                <aside class="w-full md:w-96 bg-[#161b22] border border-[#30363d] rounded-lg p-6 flex flex-col space-y-6 overflow-y-auto custom-scrollbar">
+                    <div class="bg-[#0d1117] p-4 rounded-lg border border-[#30363d]"><h2 class="text-lg font-semibold text-gray-300 mb-3">Graph Builder</h2><div class="space-y-4"><div class="space-y-2"><label class="block text-sm font-medium text-gray-400">Add Edge</label><div class="flex items-center space-x-2 min-w-0"><input type="text" id="source-node-input" placeholder="Source" class="flex-1 min-w-0 bg-[#161b22] border border-[#30363d] rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#58a6ff]"><input type="text" id="target-node-input" placeholder="Target" class="flex-1 min-w-0 bg-[#161b22] border border-[#30363d] rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#58a6ff]"><input type="number" id="weight-input" value="1" min="0" class="w-16 bg-[#161b22] border border-[#30363d] rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#58a6ff]"></div><button id="add-edge-btn" class="w-full bg-[#238636] hover:bg-[#2ea043] text-white py-2 rounded-md font-semibold">Add Edge</button></div><div class="space-y-2"><label class="block text-sm font-medium text-gray-400">Current Edges</label><div class="max-h-48 overflow-y-auto bg-[#161b22] border border-[#30363d] rounded-md p-2 custom-scrollbar"><ul id="edge-list" class="space-y-1"></ul></div></div><button id="clear-graph-btn" class="w-full bg-[#da3633] hover:bg-[#f85149] text-white py-2 rounded-md font-semibold mt-3">Clear Graph</button></div></div>
+                    <div class="bg-[#0d1117] p-4 rounded-lg border border-[#30363d] space-y-4"><div class="space-y-2"><label for="start-node" class="block text-sm font-medium text-gray-400">Start Node</label><input type="text" id="start-node" value="A" class="w-full bg-[#161b22] border border-[#30363d] rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#58a6ff]"></div><div class="space-y-2"><label for="goal-node" class="block text-sm font-medium text-gray-400">Goal Node</label><input type="text" id="goal-node" value="F" class="w-full bg-[#161b22] border border-[#30363d] rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#58a6ff]"></div><div id="status-message" class="text-sm text-center font-semibold h-5"></div><div class="space-y-4"><div class="space-y-2"><label for="algo-select" class="block text-sm font-medium text-gray-400">Algorithm</label><select id="algo-select" class="w-full bg-[#161b22] border border-[#30363d] rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#58a6ff]"><option value="bfs">Breadth-First Search</option><option value="dfs">Depth-First Search</option><option value="iddfs">Iterative Deepening DFS</option><option value="astar">A* Search</option></select></div><button id="run-visualize-btn" class="w-full bg-[#58a6ff] hover:bg-[#79b8ff] text-black py-2 rounded-md font-bold text-lg disabled:opacity-50" onclick="runSimulation()">Visualize Algorithm</button></div></div>
+                </aside>
+                <main class="flex-1 flex flex-col overflow-hidden">
+                    <div id="simulation-graph" class="graph-container flex-1 w-full bg-[#161b22] border border-[#30363d] rounded-lg"></div>
+                    <div id="simulation-text" class="text-base font-medium mt-4 text-center text-gray-400 h-12">Select an algorithm to begin.</div>
+                </main>
+            </div>
+        </section>
+
+        <section id="comparison" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-200">Side-by-Side Comparison</h2>
+                <p class="text-gray-400 mt-2">Run all algorithms on the same graph to see their different approaches in parallel.</p>
+                <button id="run-compare-btn" class="mt-6 px-8 py-3 bg-[#58a6ff] hover:bg-[#79b8ff] text-black font-bold text-lg rounded-full shadow-lg disabled:opacity-50" onclick="runComparison()">Run Full Comparison</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 h-[80vh]">
+                <div class="flex flex-col bg-[#161b22] border border-[#30363d] rounded-lg p-2"><h3 class="font-bold text-center text-[#58a6ff]">BFS</h3><div id="compare-graph-bfs" class="graph-container flex-1"></div><div id="compare-text-bfs" class="text-xs text-center text-gray-400 h-8 pt-1 truncate"></div></div>
+                <div class="flex flex-col bg-[#161b22] border border-[#30363d] rounded-lg p-2"><h3 class="font-bold text-center text-[#58a6ff]">DFS</h3><div id="compare-graph-dfs" class="graph-container flex-1"></div><div id="compare-text-dfs" class="text-xs text-center text-gray-400 h-8 pt-1 truncate"></div></div>
+                <div class="flex flex-col bg-[#161b22] border border-[#30363d] rounded-lg p-2"><h3 class="font-bold text-center text-[#58a6ff]">IDDFS</h3><div id="compare-graph-iddfs" class="graph-container flex-1"></div><div id="compare-text-iddfs" class="text-xs text-center text-gray-400 h-8 pt-1 truncate"></div></div>
+                <div class="flex flex-col bg-[#161b22] border border-[#30363d] rounded-lg p-2"><h3 class="font-bold text-center text-[#58a6ff]">A*</h3><div id="compare-graph-astar" class="graph-container flex-1"></div><div id="compare-text-astar" class="text-xs text-center text-gray-400 h-8 pt-1 truncate"></div></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

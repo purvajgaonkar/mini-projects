@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Distributed Ride System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 Create Account</h1>
+        <div class="login-box">
+            <input type="text" id="username" placeholder="Username">
+            <input type="email" id="email" placeholder="Email">
+            <input type="password" id="password" placeholder="Password">
+            <select id="role">
+                <option value="user">Rider</option>
+                <option value="driver">Driver</option>
+            </select>
+            <button onclick="handleSignup()">Sign Up</button>
+            <p>Already have an account? <a href="/">Login here</a></p>
+            <p id="signupError" class="error-message"></p>
+        </div>
+    </div>
+    <script>
+        async function handleSignup() {
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            const errorEl = document.getElementById('signupError');
+            errorEl.textContent = '';
+
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password, role })
+                });
+                
+                if (response.ok) {
+                    alert('Registration successful! Please login.');
+                    window.location.href = '/';
+                } else {
+                    const data = await response.json();
+                    errorEl.textContent = data.message || 'Registration failed!';
+                }
+            } catch (err) {
+                errorEl.textContent = 'Could not connect to server.';
+            }
+        }
+
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleSignup();
+            }
+        });
+    </script>
+</body>
+</html>
